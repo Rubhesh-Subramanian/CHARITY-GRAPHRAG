@@ -1,0 +1,34 @@
+[project]
+name = "charity-graphrag"
+version = "1.0.0"
+description = "Graph-augmented RAG over the Charity Commission register for England and Wales"
+requires-python = ">=3.10"
+dependencies = [
+    "networkx>=3.2",
+    "scikit-learn>=1.4",
+    "numpy>=1.26",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.40"]
+openai = ["openai>=1.40"]
+neo4j = ["neo4j>=5.20"]
+dev = ["pytest>=8", "ruff==0.16.9"]
+
+[project.scripts]
+charity-rag = "charity_graphrag.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
